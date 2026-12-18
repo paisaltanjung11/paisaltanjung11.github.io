@@ -102,8 +102,8 @@
       .eyebrow { color: var(--accent); text-transform: uppercase; font-size: 12px; font-weight: 500; margin-bottom: 12px; letter-spacing: 0; }
       .article-title { font-size: 32px; font-weight: 600; line-height: 1.35; }
       /* About and Selected Work */
-      .about-text { color: var(--muted); max-width: 660px; }
-      .about-text p { margin-bottom: 14px; }
+      .about-text { color: var(--muted); max-width: 760px; }
+      .about-text p { margin-bottom: 18px; }
       .about-text p:last-child { margin-bottom: 0; }
       .opportunities { display: grid; gap: 4px; max-width: 660px; border-top: 1px solid var(--border); margin-top: 20px; padding-top: 18px; }
       .opportunities h3 { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
@@ -280,6 +280,7 @@
       .certificate-image { padding: 20px; min-height: 0; overflow: auto; }
       .certificate-image img { width: 100%; max-height: 60dvh; object-fit: contain; }
       .dialog-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 24px; border-top: 1px solid var(--border); flex-shrink: 0; color: var(--muted); font-size: 12px; }
+      .certificate-preview-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
       body:has(.certificate-dialog[open]) { overflow: hidden; }
       @media (max-width: 600px) {
         .certificate-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px); }
@@ -322,6 +323,10 @@
       .project-list[data-view="list"] .project-category { grid-column: 2; grid-row: 3; margin: 4px 0 0; font-size: 12px; line-height: 1.5; }
       .project-list[data-view="list"] .list-preview-indicator { grid-column: 3; grid-row: 1 / -1; align-self: center; justify-self: end; display: block; font-size: 18px; color: var(--text-muted); }
       .project-list[data-view="list"] .project-item:is(:hover, :focus-within) .list-preview-indicator { color: var(--accent); }
+      @container (max-width: 780px) {
+        [data-page="certifications"] .project-toolbar .filter-list { display: none; }
+        [data-page="certifications"] .project-toolbar .category-select { display: block; }
+      }
       @container (max-width: 640px) {
         .project-toolbar .filter-list { display: none; }
         .project-toolbar .category-select { display: block; }
@@ -499,15 +504,25 @@
 
           <section class="about-text">
             <p>
-              I'm a Computer Science student at BINUS University, specializing in
-              Software Engineering, and an Automation Engineer Intern at NTT DATA, Inc.
+              I'm a Computer Science student at BINUS University with one year of
+              academic focus on Software Engineering, currently working as an
+              Automation Engineer Intern at NTT DATA.
             </p>
 
             <p>
-              I take initiative in learning new technologies and value collaboration
-              in solving practical problems. I'm developing my technical and
-              communication skills, with a focus on building systems that address
-              users' needs and support digital transformation.
+              I'm interested in the intersection of business and technology. I enjoy
+              understanding business challenges, exploring different approaches, and
+              collaborating with others to develop practical solutions. I believe
+              technology should not be the starting point, but a means of solving
+              problems and creating sustainable business value.
+            </p>
+
+            <p>
+              My goal is to bridge business needs and technological solutions by
+              developing my expertise in business consulting and digital transformation.
+              I aspire to contribute not only through technical implementation but
+              also by helping organizations improve their business processes and
+              adapt to change.
             </p>
           </section>
 
@@ -536,9 +551,9 @@
             <div class="section-heading"><h3 id="selected-title">Selected Work</h3><a class="text-action" href="#portfolio">All Projects <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon></a></div>
             <!-- Static no-JavaScript fallback; enhanced from portfolio-data when scripts run. -->
             <ul class="featured-list">
+              <li><a data-project-id="tannel" href="https://jlptn3personalwebsitebytannel.pages.dev/" target="_blank" rel="noopener noreferrer"><figure><img src="./images/projects/tannel.png" alt="Tannel Ronin Dojo N3 dashboard" loading="lazy" /></figure><p class="project-category">Web Application</p><h4>Tannel <ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon></h4><p class="featured-description">Gamified Japanese study tools for JLPT N3 and N4.</p></a></li>
               <li><a data-project-id="goodover" href="https://github.com/GoodOver-WebProg/GoodOver" target="_blank" rel="noopener noreferrer"><figure><img src="./images/projects/goodover.png" alt="GoodOver surplus food marketplace" loading="lazy" /></figure><p class="project-category">Web Application</p><h4>GoodOver <ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon></h4><p class="featured-description">Discounted surplus food to help reduce food waste.</p></a></li>
               <li><a data-project-id="wellbee" href="https://github.com/paisaltanjung11/WellBee" target="_blank" rel="noopener noreferrer"><figure><img src="./images/projects/loginpage.png" alt="WellBee health application login screen" loading="lazy" /></figure><p class="project-category">Web Application</p><h4>WellBee <ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon></h4><p class="featured-description">Personalized health and wellness recommendations.</p></a></li>
-              <li><a data-project-id="ruby-chan" href="https://github.com/paisaltanjung11/ruby-chan" target="_blank" rel="noopener noreferrer"><figure><img src="./images/projects/ruby-chan-banner.png" alt="Ruby-chan kanji reader and dictionary extension" loading="lazy" /></figure><p class="project-category">Browser Extension</p><h4>Ruby-chan <ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon></h4><p class="featured-description">Kanji readings and dictionary definitions.</p></a></li>
             </ul>
           </section>
         </article>
@@ -761,6 +776,10 @@
                 </li>
 
                 <li class="filter-item">
+                  <button data-filter-btn>Business &amp; Consulting</button>
+                </li>
+
+                <li class="filter-item">
                   <button data-filter-btn>Foreign Language</button>
                 </li>
 
@@ -772,6 +791,7 @@
                 <select data-category-select aria-label="Filter by category">
                   <option value="all">All</option>
                   <option value="programming">Programming</option>
+                  <option value="business &amp; consulting">Business &amp; Consulting</option>
                   <option value="foreign language">Foreign Language</option>
                   <option value="personal development">Personal Development</option>
                 </select>
@@ -810,7 +830,13 @@
         <button class="dialog-close" type="button" aria-label="Close certificate preview" title="Close preview" autofocus><ion-icon name="close-outline" aria-hidden="true"></ion-icon></button>
       </header>
       <div class="certificate-image" role="region" aria-label="Certificate image" tabindex="0"><img alt="" /></div>
-      <footer class="dialog-footer"><span class="certificate-category"></span><a class="text-action certificate-original" target="_blank" rel="noopener noreferrer">Open original <ion-icon name="open-outline" aria-hidden="true"></ion-icon></a></footer>
+      <footer class="dialog-footer">
+        <span class="certificate-category"></span>
+        <div class="certificate-preview-links">
+          <a class="text-action certificate-original" target="_blank" rel="noopener noreferrer"><span>Open original</span> <ion-icon name="open-outline" aria-hidden="true"></ion-icon></a>
+          <a class="text-action certificate-accredible" target="_blank" rel="noopener noreferrer" hidden>Verify on Accredible <ion-icon name="open-outline" aria-hidden="true"></ion-icon></a>
+        </div>
+      </footer>
     </dialog>
     <dialog class="certificate-dialog project-dialog" aria-labelledby="project-preview-title" aria-describedby="project-preview-overview">
       <header class="dialog-header">
@@ -849,7 +875,7 @@
             ],
             "github": "https://github.com/paisaltanjung11/WellBee",
             "featured": {
-              "order": 2,
+              "order": 3,
               "title": "WellBee",
               "category": "Web Application",
               "description": "Personalized health and wellness recommendations.",
@@ -867,6 +893,45 @@
               "Streamlit"
             ],
             "demo": "https://dynamic-traffic-light-using-fuzzy-approach.streamlit.app/"
+          },
+          {
+            "id": "tannel",
+            "title": "Tannel - Ronin Dojo N3 & Laniakea N4",
+            "category": "CS Projects",
+            "image": "./images/projects/tannel.png",
+            "overview": "I built Tannel to support my own Japanese studies and help others prepare for the JLPT N3 and N4. The platforms combine structured vocabulary lessons, grammar materials, and adaptive spaced repetition with game-inspired progression.",
+            "technologies": [
+              "HTML",
+              "CSS",
+              "JavaScript",
+              "Node.js",
+              "SQLite",
+              "Cloudflare Pages & D1",
+              "FSRS (Free Spaced Repetition Scheduler)"
+            ],
+            "role": "Full-stack developer of an independent personal project.",
+            "features": [
+              "Structured 90-day learning journey",
+              "Adaptive spaced repetition and scheduled reviews",
+              "Interactive flashcards and vocabulary quizzes",
+              "Grammar lessons and JLPT preparation",
+              "Gamified XP, level, and character rank progression",
+              "Learning analytics and progress tracking",
+              "User authentication and cloud progress synchronization",
+              "Admin dashboard for account management",
+              "Responsive design with adaptive themes"
+            ],
+            "websites": [
+              { "label": "Ronin Dojo N3", "url": "https://jlptn3personalwebsitebytannel.pages.dev/" },
+              { "label": "Laniakea N4", "url": "https://jlptn4personalwebsitebytannel.pages.dev/" }
+            ],
+            "featured": {
+              "order": 1,
+              "title": "Tannel",
+              "category": "Web Application",
+              "description": "Gamified Japanese study tools for JLPT N3 and N4.",
+              "alt": "Tannel Ronin Dojo N3 dashboard"
+            }
           },
           {
             "id": "ruby-chan",
@@ -887,14 +952,7 @@
               "English dictionary definitions",
               "Cached lookups to reduce repeated API requests"
             ],
-            "github": "https://github.com/paisaltanjung11/ruby-chan",
-            "featured": {
-              "order": 3,
-              "title": "Ruby-chan",
-              "category": "Browser Extension",
-              "description": "Kanji readings and dictionary definitions.",
-              "alt": "Ruby-chan kanji reader and dictionary extension"
-            }
+            "github": "https://github.com/paisaltanjung11/ruby-chan"
           },
           {
             "id": "knn-shap",
@@ -931,7 +989,7 @@
             ],
             "github": "https://github.com/GoodOver-WebProg/GoodOver",
             "featured": {
-              "order": 1,
+              "order": 2,
               "title": "GoodOver",
               "category": "Web Application",
               "description": "Discounted surplus food to help reduce food waste.",
@@ -1107,35 +1165,48 @@
         ],
         "certifications": [
           {
-            "id": "cisco-networking-academy-python-essentials-1",
-            "title": "Cisco Networking Academy – Python Essentials 1",
-            "category": "Programming",
-            "image": "./images/certifications/cisco-python-essentials-1.png",
-            "url": "./images/certifications/pdf/cisco-python-essentials-1.pdf"
-          },
-          {
-            "id": "openai-foundational-knowledge",
-            "title": "OpenAI – Foundational Knowledge",
-            "category": "Programming",
-            "image": "./images/certifications/openai-foundational-knowledge.png"
-          },
-          {
             "id": "openai-consultative-solutions-practitioner",
             "title": "OpenAI – Consultative Solutions Practitioner",
-            "category": "Personal Development",
-            "image": "./images/certifications/openai-consultative-solutions-practitioner.png"
+            "category": "Business & Consulting",
+            "image": "./images/certifications/openai-consultative-solutions-practitioner.png",
+            "accredibleUrl": "https://oaipartnernetwork.credential.net/b7ac734b-4409-498f-977c-a8e2fe0ea67d#acc.mK3piMHu"
           },
           {
-            "id": "openai-codex-deployment-practitioner",
-            "title": "OpenAI – Codex Deployment Practitioner",
-            "category": "Programming",
-            "image": "./images/certifications/openai-codex-deployment-practitioner.png"
+            "id": "ibm-enterprise-ai-business-solutions",
+            "title": "IBM – Enterprise AI Business Solutions",
+            "category": "Business & Consulting",
+            "image": "./images/certifications/enterprise-ai-business-solutions.png",
+            "url": "https://www.credly.com/badges/1c5cde09-a0f0-4d08-850d-89fecd1ffbcf/linked_in_profile",
+            "linkLabel": "Verify on Credly",
+            "issuedOn": "November 30, 2026"
           },
           {
             "id": "openai-ai-technical-practitioner",
             "title": "OpenAI – AI Technical Practitioner",
             "category": "Programming",
-            "image": "./images/certifications/openai-ai-technical-practitioner.png"
+            "image": "./images/certifications/openai-ai-technical-practitioner.png",
+            "accredibleUrl": "https://oaipartnernetwork.credential.net/af0e0e78-ad09-4499-85a0-4200578e6097#acc.LH4uqG68"
+          },
+          {
+            "id": "openai-codex-deployment-practitioner",
+            "title": "OpenAI – Codex Deployment Practitioner",
+            "category": "Programming",
+            "image": "./images/certifications/openai-codex-deployment-practitioner.png",
+            "accredibleUrl": "https://oaipartnernetwork.credential.net/85733b64-7bec-418f-b3fc-1652f8ee2a15#acc.UyWDTbsk"
+          },
+          {
+            "id": "openai-foundational-knowledge",
+            "title": "OpenAI – Foundational Knowledge",
+            "category": "Programming",
+            "image": "./images/certifications/openai-foundational-knowledge.png",
+            "accredibleUrl": "https://oaipartnernetwork.credential.net/87447f6c-0860-42bb-bba2-3de2c8e6a6e6"
+          },
+          {
+            "id": "cisco-networking-academy-python-essentials-1",
+            "title": "Cisco Networking Academy – Python Essentials 1",
+            "category": "Programming",
+            "image": "./images/certifications/cisco-python-essentials-1.png",
+            "url": "./images/certifications/pdf/cisco-python-essentials-1.pdf"
           },
           {
             "id": "ibm-artificial-intelligence-fundamentals",
@@ -1145,18 +1216,18 @@
             "url": "./images/certifications/pdf/ArtificialIntelligenceFundamentals_Badge20241223-28-xll1ko.pdf"
           },
           {
-            "id": "chinese-language-training-program-guangxi-vocational-and-technical-college",
-            "title": "Chinese Language Training Program – Guangxi Vocational and Technical College",
-            "category": "Foreign Language",
-            "image": "./images/certifications/Completion Certificate of GVTC-Paisal Tanjung白昭-1.png",
-            "url": "./images/certifications/pdf/Completion Certificate of GVTC-Paisal Tanjung白昭.pdf"
-          },
-          {
             "id": "first-step-korean-yonsei-university",
             "title": "First Step Korean – Yonsei University",
             "category": "Foreign Language",
             "image": "./images/certifications/FirstStepKorean.png",
             "url": "./images/certifications/pdf/FirstStepKorean.pdf"
+          },
+          {
+            "id": "chinese-language-training-program-guangxi-vocational-and-technical-college",
+            "title": "Chinese Language Training Program – Guangxi Vocational and Technical College",
+            "category": "Foreign Language",
+            "image": "./images/certifications/Completion Certificate of GVTC-Paisal Tanjung白昭-1.png",
+            "url": "./images/certifications/pdf/Completion Certificate of GVTC-Paisal Tanjung白昭.pdf"
           },
           {
             "id": "front-end-development-course-technology-project-member",
@@ -1204,6 +1275,9 @@
           card.className = "project-item active";
           card.setAttribute("data-filter-item", "");
           card.dataset.category = entry.category.toLowerCase();
+          if (entry.linkLabel) card.dataset.linkLabel = entry.linkLabel;
+          if (entry.issuedOn) card.dataset.issuedOn = entry.issuedOn;
+          if (entry.accredibleUrl) card.dataset.accredibleUrl = entry.accredibleUrl;
 
           const link = document.createElement("a");
           if (project) link.dataset.projectId = entry.id;
@@ -1249,7 +1323,7 @@
               const card = template.cloneNode(true);
               const link = card.querySelector("a");
               link.dataset.projectId = project.id;
-              link.setAttribute("href", project.demo || project.github);
+              link.setAttribute("href", project.demo || project.github || project.websites?.[0]?.url);
               const image = card.querySelector("img");
               image.setAttribute("src", project.image);
               image.alt = project.featured.alt;
@@ -1358,7 +1432,7 @@
           const empty = section.querySelector("[data-empty-state]");
           const mobileView = window.matchMedia("(max-width: 600px)");
           let category = "all";
-          let preferredView = "grid";
+          let preferredView = "compact";
           let viewAnimation;
 
           // Mobile uses Grid for Compact without discarding the larger-screen preference.
@@ -1402,7 +1476,7 @@
               setView(availableButtons[next].dataset.viewMode, true);
             });
           });
-          setView("grid");
+          applyView();
 
           function applyFilter() {
             let visible = 0;
@@ -1529,6 +1603,8 @@
         const certificateTitle = certificateDialog.querySelector("#certificate-title");
         const certificateCategory = certificateDialog.querySelector(".certificate-category");
         const certificateOriginal = certificateDialog.querySelector(".certificate-original");
+        const certificateLinkLabel = certificateOriginal.querySelector("span");
+        const certificateAccredible = certificateDialog.querySelector(".certificate-accredible");
 
         document.querySelectorAll(".project-item").forEach((item) => {
           const image = item.querySelector("img");
@@ -1550,8 +1626,14 @@
               certificateTitle.textContent = title;
               certificateImage.src = image.src;
               certificateImage.alt = title;
-              certificateCategory.textContent = item.querySelector(".project-category").textContent;
+              const category = item.querySelector(".project-category").textContent;
+              certificateCategory.textContent = item.dataset.issuedOn ? `${category} · Issued ${item.dataset.issuedOn}` : category;
               certificateOriginal.href = originalURL;
+              const accredibleUrl = item.dataset.accredibleUrl;
+              certificateLinkLabel.textContent = accredibleUrl ? "Full Image" : item.dataset.linkLabel || "Open original";
+              certificateAccredible.hidden = !accredibleUrl;
+              if (accredibleUrl) certificateAccredible.href = accredibleUrl;
+              else certificateAccredible.removeAttribute("href");
               certificatePreview.open(trigger);
             }
           });
@@ -1623,7 +1705,7 @@
           if (project.features?.length) {
             const features = document.createElement("ul");
             features.className = "project-features";
-            project.features.slice(0, 3).forEach((feature) => {
+            project.features.forEach((feature) => {
               const item = document.createElement("li");
               item.textContent = feature;
               features.append(item);
@@ -1631,7 +1713,12 @@
             addProjectSection("Key Features", features);
           }
 
-          for (const [label, url, iconName] of [["GitHub", project.github, "logo-github"], ["Live Demo", project.demo, "open-outline"]]) {
+          const links = [
+            ["GitHub", project.github, "logo-github"],
+            ["Live Demo", project.demo, "open-outline"],
+            ...(project.websites || []).map(({ label, url }) => [label, url, "open-outline"])
+          ];
+          for (const [label, url, iconName] of links) {
             if (!url) continue;
             const link = document.createElement("a");
             link.className = "text-action";
