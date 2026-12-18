@@ -48,7 +48,7 @@
       * { margin: 0; padding: 0; letter-spacing: 0; }
       html { scroll-behavior: smooth; scroll-padding-top: 92px; }
       h1, h2, h3, h4 { font-family: var(--heading-font); }
-      body { background: var(--page); color: var(--text); font-size: 15px; line-height: 1.8; }
+      body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: var(--page); color: var(--text); font-size: 15px; line-height: 1.8; }
       a { color: var(--accent); text-decoration: none; }
       button, input, select { font: inherit; }
       button { cursor: pointer; }
@@ -64,7 +64,7 @@
       .skip-link { position: fixed; top: 8px; left: 12px; padding: 10px 18px; background: var(--accent); color: var(--page); z-index: 10; transform: translateY(-150%); }
       .skip-link:focus { transform: translateY(0); }
       /* Layout and Sidebar */
-      main { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 60px; max-width: 1240px; padding: 0 36px; margin: 48px auto 72px; }
+      main { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 60px; width: 100%; max-width: 1240px; padding: 0 36px; margin: 48px auto 72px; }
       .sidebar { position: sticky; top: 40px; align-self: start; min-width: 0; }
       .sidebar-info { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
       .avatar-box { width: 132px; height: 132px; border-radius: 50%; overflow: hidden; border: 2px solid var(--border); background: #FFFFFF; }
@@ -181,7 +181,7 @@
       .project-title { font-size: 14px; line-height: 1.65; font-weight: 500; overflow-wrap: anywhere; margin-bottom: 5px; }
       .empty-state { padding: 32px 0; color: var(--muted); font-size: 13px; }
       /* Footer and Back to Top */
-      .site-footer { max-width: 1240px; padding: 0 36px 32px; margin: 0 auto; color: var(--muted); font-size: 12px; }
+      .site-footer { width: 100%; max-width: 1240px; padding: 0 36px 32px; margin: auto auto 0; color: var(--muted); font-size: 12px; }
       .footer-closing { display: grid; justify-items: start; gap: 4px; padding-bottom: 18px; }
       .footer-closing h2 { color: var(--text); font-size: 20px; font-weight: 600; line-height: 1.4; }
       .footer-closing p { font-size: 13px; }
@@ -529,8 +529,8 @@
           <div class="about-resources">
             <section class="opportunities" aria-labelledby="opportunities-title">
               <h3 id="opportunities-title"><ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon>Open to Opportunities</h3>
-              <p>Full-time &middot; Available from March 2027</p>
-              <p>Roles: Software Engineer &middot; Automation Engineer &middot; AI Engineer &middot; IT Consultant</p>
+              <p>Full-time &middot; Available from May 2027</p>
+              <p><strong>Career Interests:</strong> Business &amp; DX Consulting &middot; Automation Engineering &middot; AI Engineering &middot; Software Engineering</p>
               <p class="opportunities-details">On-site &middot; Remote &middot; International</p>
             </section>
 
